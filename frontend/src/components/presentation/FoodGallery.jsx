@@ -13,7 +13,7 @@ export const FoodGallery = ({ dishes }) => {
           <AnimatePresence mode="wait">
             <motion.img
               key={dish.image}
-              src={dish.image}
+              src={dish.image.startsWith('http') ? dish.image : `${process.env.PUBLIC_URL}${dish.image}`}
               alt={dish.name}
               initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 1, scale: 1 }}

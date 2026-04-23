@@ -21,7 +21,7 @@ export const FoodSlide = ({ slide }) => {
             <span className="text-gold-gradient">Típica</span>
           </h2>
           <img 
-            src="/remy.png" 
+            src={`${process.env.PUBLIC_URL}/remy.png`} 
             alt="Remy" 
             className="w-24 md:w-32 xl:w-40 object-contain drop-shadow-2xl translate-y-4"
           />
