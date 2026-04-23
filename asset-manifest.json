@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/la-france/static/css/main.db101a93.css",
+    "main.js": "/la-france/static/js/main.201c5fc9.js",
+    "index.html": "/la-france/index.html",
+    "main.db101a93.css.map": "/la-france/static/css/main.db101a93.css.map",
+    "main.201c5fc9.js.map": "/la-france/static/js/main.201c5fc9.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.db101a93.css",
+    "static/js/main.201c5fc9.js"
+  ]
+}
