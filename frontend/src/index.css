@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:wght@300;400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --navy-deep: #0f2234;
+    --navy: #1a3a52;
+    --navy-mid: #234a66;
+    --gold: #d4af37;
+    --gold-soft: #e6c968;
+    --gold-warm: #f2d985;
+    --cream: #f4ebd0;
+    --cream-soft: #e8dcc4;
+    --ink: #0a1724;
+    --glass: rgba(26, 58, 82, 0.35);
+    --glass-strong: rgba(15, 34, 52, 0.55);
+    --glass-border: rgba(212, 175, 55, 0.25);
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    background: var(--navy-deep);
+    color: var(--cream);
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    font-family: 'Lato', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.01em;
+}
+
+::selection {
+    background: rgba(212, 175, 55, 0.35);
+    color: var(--cream);
+}
+
+/* Playfair display for headings */
+.font-display {
+    font-family: 'Playfair Display', 'Times New Roman', serif;
+}
+.font-body {
+    font-family: 'Lato', system-ui, sans-serif;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+    background: linear-gradient(
+        120deg,
+        #f2d985 0%,
+        #d4af37 40%,
+        #e6c968 70%,
+        #b8902b 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Glass panel */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 20px 40px -20px rgba(0, 0, 0, 0.45);
+}
+
+.glass-strong {
+    background: var(--glass-strong);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--glass-border);
+}
+
+/* Vignette overlay for slide backgrounds */
+.vignette {
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(10, 18, 28, 0.55) 80%,
+            rgba(10, 18, 28, 0.92) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(15, 34, 52, 0.55) 0%,
+            rgba(15, 34, 52, 0.35) 35%,
+            rgba(10, 18, 28, 0.78) 100%
+        );
+}
+
+/* Grain overlay */
+.grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+/* Ken burns background zoom */
+@keyframes kenBurns {
+    0% {
+        transform: scale(1.08) translate3d(0, 0, 0);
+    }
+    100% {
+        transform: scale(1) translate3d(0, -0.5%, 0);
+    }
+}
+.kb-anim {
+    animation: kenBurns 12s ease-out forwards;
+}
+
+/* Ping aura for music button */
+@keyframes auraPing {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    80%,
+    100% {
+        transform: scale(1.85);
+        opacity: 0;
+    }
+}
+.aura-ping::before,
+.aura-ping::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--gold);
+    animation: auraPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.aura-ping::after {
+    animation-delay: 1.2s;
+}
+
+/* Art deco corner ornament */
+.deco-corner {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    pointer-events: none;
+    opacity: 0.85;
+}
+.deco-corner svg {
+    width: 100%;
+    height: 100%;
+    color: var(--gold);
+}
+
+/* Decorative hairlines for eyebrow */
+.hairline {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.8),
+        transparent
+    );
+}
+
+/* Dot indicator active expansion */
+.nav-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: rgba(244, 235, 208, 0.25);
+    transition:
+        width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease;
+}
+.nav-dot.active {
+    width: 32px;
+    background: var(--gold);
+}
+
+/* Scrollbar hide inside panels */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+/* Hero gigantic italic title */
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+}
+
+/* Quote marks giant */
+.quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.35;
+    line-height: 0.7;
+    user-select: none;
+}
+
+/* Timeline gold line */
+.timeline-line {
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--gold) 6%,
+        var(--gold-soft) 50%,
+        var(--gold) 94%,
+        transparent 100%
+    );
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+}
+
+/* Subtle shine on gold button hover */
+@keyframes goldShine {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 200% 50%;
+    }
+}
+
+/* Reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+    .kb-anim,
+    .aura-ping::before,
+    .aura-ping::after {
+        animation: none;
+    }
+}
+
+@layer base {
+    * {
+        border-color: var(--glass-border);
+    }
+}

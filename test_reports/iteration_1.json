@@ -1,0 +1,50 @@
+{
+  "summary": "Frontend-only E2E testing of the 12-slide Art Deco French presentation. All 12 slides render, keyboard + arrow + dot navigation works, counter updates correctly, boundary buttons disable, 4 Art Deco corners present, Food gallery swaps image+text across 4 dishes, MusicPlayer iframe src changes across the 3 playlist tracks, critical/influence column slides render (Luzes/Sombras and Moda/Cinema/Filosofia), TimelineSlide shows 9 history entries (52 a.C., 1789, Hoje verified), Reflection quote slide loads. Background music component successfully injects a hidden YouTube iframe with Le Festin video id zk1sdqr80m4, loop=1, enablejsapi=1. 23/24 checks passed.",
+  "backend_issues": {},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Background music play toggle",
+        "issue": "Clicking music-toggle-btn does not transition aria-label from 'Tocar música' to 'Pausar música' in headless test. The hidden YouTube iframe is correctly injected with enablejsapi=1 and the correct videoId (zk1sdqr80m4 / Le Festin), so the implementation is structurally correct. The most likely cause is the Emergent platform badge (#emergent-badge) overlapping the bottom-right music-toggle-btn — the native (non-forced) click was intercepted by the badge. With force=True the click reached the button but the YT player state did not advance to PLAYING (possibly due to headless audio autoplay restriction). Needs real-browser validation; in production the overlap with the Emergent badge will still block real users' clicks on the lower half of the music button.",
+        "affected_selectors": ["[data-testid=\"music-toggle-btn\"]", "#emergent-badge"]
+      }
+    ],
+    "design_issues": [
+      {
+        "flow": "Bottom-right music toggle button vs Emergent badge",
+        "issue": "music-toggle-btn bounding box (x:1848,y:1008,w:48,h:48) overlaps Emergent badge (x:1726,y:1024,w:178,h:40) at 1920x1080. The lower ~16px of the music button is covered by the badge, and pointer events go to the badge. Recommend moving the music toggle up (e.g., bottom:72px instead of bottom:24px / bottom-6 -> bottom-20) or to the bottom-left corner.",
+        "affected_selectors": ["[data-testid=\"music-toggle-btn\"]"]
+      }
+    ]
+  },
+  "passed_tests": [
+    "Presentation root renders",
+    "Slide 1 Hero (Torre Eiffel) visible with gradient 'La France' Playfair title",
+    "Brand logo top-left with 'La France | PRÉSENTATION'",
+    "Slide counter starts at 01 / 12 and updates to 12 / 12 at End",
+    "nav-prev-btn disabled on slide 0, nav-next-btn disabled on slide 11",
+    "4 Art Deco corners (deco-corner-tl/tr/bl/br) present",
+    "Keyboard: ArrowRight, ArrowLeft, Space, PageDown, PageUp, Home, End all navigate correctly",
+    "Arrow-button clicks navigate",
+    "All 12 nav-dot-N dots jump to correct slide with correct data-testid (slide-hero, slide-welcome, slide-food, slide-music, slide-religion, slide-curiosities, slide-reflection, slide-critical, slide-tradition, slide-history, slide-influence, slide-merci)",
+    "Food gallery: all 4 dots (Croissant/Ratatouille/Escargots/Macarons) switch image and dish-card",
+    "Music player: 3 playlist tracks change iframe src to rJXVzyUXNXw / Q3Kvu6Kgp88 / hiUg0KqAMOY",
+    "Quote slide (reflection) renders",
+    "Critical slide shows 2 glass columns Luzes / Sombras",
+    "Influence slide shows 3 columns Moda / Cinema / Filosofia",
+    "Timeline slide contains 9 entries including 52 a.C., 1789, Hoje",
+    "Merci outro slide reachable and shows 12/12",
+    "Hidden YouTube iframe for background music is injected (Le Festin id zk1sdqr80m4, loop=1, enablejsapi=1)",
+    "Ken Burns background images (Unsplash) load on hero and other slides"
+  ],
+  "test_report_links": [],
+  "action_item_for_main_agent": "Minor fix recommended: the music-toggle-btn at bottom-right (bottom-6 right-6) overlaps the Emergent platform badge at 1920x1080, causing the badge to intercept pointer events on the lower portion of the button. Move the button up (e.g. className 'bottom-20 right-6' or 'bottom-24 right-6') or to the bottom-left to avoid the overlap. The rest of the presentation is working exactly as specified — no other action items.",
+  "updated_files": [],
+  "success_percentage": {
+    "frontend": "96% (23/24)",
+    "backend": "N/A — app is frontend-only per spec"
+  },
+  "should_call_test_agent_after_fix": "false",
+  "should_main_agent_test_itself": "true"
+}

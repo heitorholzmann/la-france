@@ -1,0 +1,7 @@
+/* App shell — all visuals live in index.css and components */
+.App {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--navy-deep);
+}
